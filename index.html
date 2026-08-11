@@ -1,0 +1,293 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <title>Happy PAKAPORN Day 🎂</title> 
+  <style> /* ===================================================== BASIC ===================================================== */ * { 
+    box-sizing: border-box; } html { scroll-behavior: smooth; } body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #555; background: linear-gradient( 135deg, #ffe0ec, #fff5fa, #e3f5ff ); overflow-x: hidden; } /* ===================================================== BACKGROUND ===================================================== */ 
+    .background { 
+      position: fixed; 
+      inset: 0; overflow: hidden; 
+      pointer-events: none; z-index: 0;
+         } 
+       /* Floating hearts */ 
+       .heart { 
+        position: absolute; 
+        font-size: 25px; 
+        animation: floatHeart 8s linear infinite; 
+        opacity: .7; 
+         }
+         @keyframes floatHeart { 
+         0% { 
+          transform: translateY(110vh) rotate(0deg); 
+          opacity: 0; 
+          } 
+         15% { 
+          opacity: 1; 
+          } 
+         100% { 
+          transform: translateY(-20vh) rotate(360deg); 
+          opacity: 0; 
+          }
+         } 
+         /* ===================================================== MAIN CONTAINER ===================================================== */ 
+         .container { 
+          position: relative; 
+          z-index: 2; 
+          width: 100%; 
+          max-width: 1000px; 
+          margin: auto; 
+          padding: 40px 20px 80px; 
+         } 
+         /* ===================================================== HEADER ===================================================== */ 
+         .header { 
+          text-align: center; 
+          padding: 50px 20px 30px; 
+         }  
+         .header h1 { 
+          margin: 0; 
+          font-size: clamp(48px, 10vw, 90px); 
+          font-weight: 900; 
+          background: linear-gradient( 
+            45deg, 
+            #ff3f91, 
+            #ff8a3d, 
+            #ffd43b, 
+            #4cd97b, 
+            #4da6ff, 
+            #a55eea 
+            ); 
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            color: transparent; 
+            animation: rainbow 4s linear infinite;
+         } 
+           @keyframes rainbow { 
+            0% { 
+              filter: hue-rotate(0deg);
+          } 
+             100% { 
+              filter: hue-rotate(360deg); 
+          } 
+         } 
+         .header p { 
+          font-size: 20px; 
+          color: #888; 
+          margin-top: 15px; 
+         } 
+          /* ===================================================== PHOTO GALLERY ===================================================== */ 
+          .gallery { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 18px; margin: 30px auto 40px; 
+         } 
+         .photo-box { 
+          position: relative; 
+          overflow: hidden; 
+          border-radius: 20px; 
+          background: white; 
+          padding: 10px;
+          box-shadow: 0 15px 35px rgba(0,0,0,.12); 
+          transition: transform .4s ease, 
+          box-shadow .4s ease; 
+         } 
+          .photo-box:hover { 
+            transform: translateY(-10px) rotate(1deg) scale(1.03); 
+            box-shadow: 0 25px 45px rgba(0,0,0,.2); 
+         } 
+          .photo-box img {  
+           display: block;
+           width: 100%;
+           aspect-ratio: 3/ 4 ;
+           object-fit: cover;
+           border-radius: 17px; 
+         } 
+          /* ===================================================== MESSAGE CARD ===================================================== */ 
+          .message-card { 
+            background: rgba(255,255,255,.9); 
+            backdrop-filter: blur(12px); 
+            border-radius: 30px; 
+            padding: 40px 30px; 
+            text-align: center; 
+            box-shadow: 0 20px 60px rgba(0,0,0,.12); 
+            margin-bottom: 35px; } 
+          .message-card h2 { 
+            margin-top: 0; 
+            font-size: 35px; 
+            color: #ff4f9a; 
+         } 
+         .message { 
+          font-size: 20px; line-height: 1.9; color: #555; 
+         } 
+          /* ===================================================== MUSIC ===================================================== */ 
+           .music-card { 
+            background: rgba(255,255,255,.9); 
+            padding: 30px; 
+            border-radius: 25px; 
+            text-align: center; 
+            box-shadow: 0 15px 40px rgba(0,0,0,.1); 
+            margin-bottom: 35px; 
+         }  
+          .music-card h3 { 
+            margin-top: 0; 
+            color: #ff4f9a; 
+            font-size: 25px;
+         } 
+          audio { 
+            width: 100%; 
+            max-width: 550px; 
+         }  
+          /* ===================================================== BUTTON ===================================================== */ 
+          button { 
+            border: none; 
+            padding: 15px 35px; 
+            margin-top: 20px; 
+            border-radius: 50px; 
+            color: white; 
+            background: 
+            linear-gradient( 45deg, #ff3f91, #ff78ad ); 
+            font-size: 18px; font-weight: bold; cursor: pointer; 
+            box-shadow: 0 10px 25px rgba(255,63,145,.3); 
+            transition: .3s;
+         } 
+          button:hover { 
+            transform: translateY(-4px) scale(1.05); 
+         } 
+          /* ===================================================== FINAL MESSAGE ===================================================== */ 
+          .final { 
+            text-align: center; 
+            padding: 40px 20px;
+         } 
+          .final h2 { 
+            font-size: clamp(30px, 6vw, 50px); 
+            color: #ff4f9a;
+         } 
+          .final p { 
+            font-size: 20px; line-height: 1.8;
+         } 
+          /* ===================================================== CONFETTI ===================================================== */ 
+           .confetti { 
+            position: fixed; 
+            width: 10px; 
+            height: 10px; 
+            top: -20px; z-index: 100; 
+            pointer-events: none; 
+            animation: confettiFall 4s linear forwards;
+         } 
+          @keyframes confettiFall { 
+            0% { 
+              transform: translateY(0) rotate(0deg); 
+              opacity: 1;
+           } 
+            100% { 
+             transform: translateY(110vh) rotate(720deg); 
+             opacity: 0; 
+           }
+         } 
+         /* ===================================================== RESPONSIVE ===================================================== */
+          @media (max-width: 800px) {
+         .gallery { grid-template-columns: repeat(2, 1fr);
+          } 
+          .photo-box img {   height: 200px;
+          } 
+         } 
+          @media (max-width: 500px) { 
+            .container { 
+              padding: 20px 15px 60px; 
+             } 
+              .gallery {
+                 gap: 10px; 
+             }
+              .photo-box { 
+                padding: 5px; 
+                border-radius: 15px;
+                } 
+                .photo-box img {
+                   height: 160px; border-radius: 11px;
+                    } 
+                    .message-card { 
+                      padding: 30px 20px;
+                    } 
+                     .message { 
+                      font-size: 17px;
+                   } 
+         } 
+          /* ===================================================== HIDDEN AUDIO BUTTON EFFECT ===================================================== */ 
+          .playing { 
+            animation: musicPulse 1s infinite alternate;
+         } 
+          @keyframes musicPulse { 
+            from { box-shadow: 0 0 0 rgba(255,63,145,0); 
+          } 
+          to { box-shadow: 0 0 30px rgba(255,63,145,.5);
+          }
+         }
+   </style>
+ </head> 
+ <body> 
+  <!-- ===================================================== BACKGROUND ===================================================== --> 
+  <div class="background"> 
+    <div class="heart" style="left:5%; animation-delay:0s;"> ❤️ </div> <div class="heart" style="left:15%; animation-delay:2s;"> 💖 </div> <div class="heart" style="left:30%; animation-delay:4s;"> ✨ </div> <div class="heart" style="left:45%; animation-delay:1s;"> 💕 </div> <div class="heart" style="left:60%; animation-delay:3s;"> ✨ </div> <div class="heart" style="left:75%; animation-delay:5s;"> 💗 </div> <div class="heart" style="left:90%; animation-delay:2s;"> 💖 </div>
+     </div> <!-- ===================================================== MAIN ===================================================== -->
+      <div class="container"> <!-- HEADER --> <header class="header"> <h1> Happy PAKAPORN Day 🎂 </h1> <p> A special day for a very special person 💖 </p> </header>
+      <!-- ================================================= PHOTO GALLERY เปลี่ยนชื่อ photo1.jpg photo2.jpg photo3.jpg photo4.jpg เป็นชื่อรูปของคุณ ================================================== -->
+       <div class="gallery"> 
+        <div class="photo-box"> 
+          <img src="https://uploads.onecompiler.io/44xtwavhb/44xu87n84/769175398_1039511215605009_6412616169275479304_n.jpg" > </div> 
+          <div class="photo-box"> 
+            <img src="https://uploads.onecompiler.io/44xtwavhb/44xu87n84/767772089_1852272599086697_989266911148487993_n.jpg" > </div>
+             <div class="photo-box"> 
+              <img src="https://uploads.onecompiler.io/44xtwavhb/44xu87n84/767242790_1059625620222742_6730844940922414073_n.jpg"> </div> 
+              <div class="photo-box"> 
+                <img src="https://uploads.onecompiler.io/44xtwavhb/44xu87n84/766796897_1797710768322580_434062571041526259_n.jpg" > </div> 
+                </div> <!-- ================================================= BIRTHDAY MESSAGE ================================================== --> 
+                <div class="message-card"> <h2> 🎉 Wishing You the Happiest Birthday! 🎉 </h2> 
+                <div class="message"> May your birthday be filled with happiness, laughter, and beautiful memories. 💖
+                   <br><br> May every moment of your life be filled with love, joy, and wonderful surprises. ✨
+                    <br><br> I hope all your dreams come true and that you always have a reason to smile. 😊 
+                    <br><br> Keep shining, keep smiling, and never stop being amazing!
+                     <br><br> May this new chapter of your life be your best one yet. 🌸 
+                     <br><br> <strong> Happy Birthday once again! 🎂🎁💖 </strong>
+                      </div> </div> <!-- ================================================= MUSIC ================================================== -->
+                       <div class="music-card"> <h3> 🎵 This song for you 🎵 </h3> <p> Turn up the volume and enjoy your special day! 💕
+                         </p> <!-- เปลี่ยน birthday.mp3 เป็นชื่อเพลงของคุณ --> 
+                         <audio id="birthdayMusic" controls > 
+                          <source src="pretty.mp3" type="audio/mpeg" > Your browser does not support audio. </audio> 
+                          <br> <button id="celebrateButton" onclick="celebrate()" > 🎉 Celebrate! 🎉 </button>
+                           </div> <!-- ================================================= FINAL ================================================== -->
+                            <div class="final">
+                               <h2> 💖 Have an Amazing Birthday! 💖 </h2>
+                                <p> May your day be as wonderful, beautiful, and unforgettable as you are.
+                                   <br> Here's to another year of happiness, adventures, and amazing memories! 🥳 <br> <br>
+                                    <strong> Enjoy your special day! 🎂✨ 
+                                    </strong> 
+                                    </p> 
+                                    </div> </div> 
+                                    <script>
+                                       /* ===================================================== CELEBRATION ===================================================== */ function celebrate() { 
+                                        const button = document.getElementById( "celebrateButton" ); const music = document.getElementById( "birthdayMusic" ); 
+                                        /* เล่นเพลง */ music.play().catch(() => { console.log( "Please press Play on the music player." ); }); button.classList.add( "playing" );
+                                         /* สร้าง confetti */ for ( let i = 0; i < 100; i++ ) { setTimeout( createConfetti, i * 30 ); } /* สร้างหัวใจ */ for ( let i = 0; i < 40; i++ ) { setTimeout( createFloatingHeart, i * 80 ); } 
+                    }  
+                     /* ===================================================== CONFETTI ===================================================== */ function createConfetti() { 
+                      const confetti = document.createElement( "div" );
+                      
+                       confetti.className = "confetti"; 
+                       const colors = [ "#ff4f91", "#ffd43b", "#4da6ff", "#7bed9f", "#a55eea", "#ff8a3d" ];
+                        confetti.style.background = colors[ Math.floor( Math.random() * colors.length ) ]; 
+                        confetti.style.left = Math.random() * 100 + "vw"; 
+                        confetti.style.width = (5 + Math.random() * 10) + "px";
+                        confetti.style.height = (5 + Math.random() * 15) + "px"; 
+                        confetti.style.animationDuration = (3 + Math.random() * 3) + "s"; 
+                        document.body.appendChild( confetti ); 
+                        setTimeout(() => { confetti.remove(); }, 7000);
+                   } /* ===================================================== FLOATING HEART ===================================================== */ function createFloatingHeart() { 
+                    const heart = document.createElement( "div" ); 
+                    heart.className = "heart"; 
+                    heart.innerHTML = [ "❤️", "💖", "💕", "💗", "✨", "🎉" ][ Math.floor( Math.random() * 6 ) ]; heart.style.left = Math.random() * 100 + "vw"; heart.style.animationDuration = (5 + Math.random() * 5) + "s"; document.body.appendChild( heart ); setTimeout(() => { heart.remove(); }, 10000);
+               } /* ===================================================== AUTO START SMALL EFFECT ===================================================== */ 
+               setInterval(() => { createFloatingHeart(); }, 1500); 
+ </script> 
+ </body> 
+ </html>
